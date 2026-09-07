@@ -1,0 +1,43 @@
+Aug 19 07:50:46.000 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Aug 19 07:50:46.002 HYPERVISOR: Started on IP = localhost, TCP port = 57777.
+Aug 19 07:50:46.134 HYPERVISOR: exec_cmd: hypervisor version 
+Aug 19 07:50:46.135 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\21692\GNS3\projects\stage_\project-files\dynamips 
+Aug 19 07:50:46.150 GENERAL: working_dir=C:\Users\21692\GNS3\projects\stage_\project-files\dynamips
+Aug 19 07:50:46.151 HYPERVISOR: exec_cmd: hypervisor working_dir C:\Users\21692\GNS3\projects\stage_\project-files\dynamips\abeb3e96-bf0d-4444-b8ea-5729493a9feb 
+Aug 19 07:50:46.151 GENERAL: working_dir=C:\Users\21692\GNS3\projects\stage_\project-files\dynamips\abeb3e96-bf0d-4444-b8ea-5729493a9feb
+Aug 19 07:50:46.152 HYPERVISOR: exec_cmd: vm create RT 1 c7200 
+Aug 19 07:50:46.153 VM: VM RT created.
+Aug 19 07:50:46.155 HYPERVISOR: exec_cmd: vm set_con_tcp_port RT 5000 
+Aug 19 07:50:46.155 HYPERVISOR: exec_cmd: c7200 get_mac_addr RT 
+Aug 19 07:50:46.156 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:50:46.156 HYPERVISOR: exec_cmd: vm slot_add_binding RT 0 0 C7200-IO-FE 
+Aug 19 07:50:46.157 HYPERVISOR: exec_cmd: vm set_disk0 RT 0 
+Aug 19 07:50:46.157 HYPERVISOR: exec_cmd: vm set_exec_area RT 64 
+Aug 19 07:50:46.158 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:50:46.158 HYPERVISOR: exec_cmd: vm set_idle_pc RT 0x606e0000 
+Aug 19 07:50:46.160 HYPERVISOR: exec_cmd: vm set_ios RT C:/Users/21692/GNS3/images/IOS/c7200-adventerprisek9-mz.124-24.T5.image 
+Aug 19 07:50:46.160 HYPERVISOR: exec_cmd: c7200 set_mac_addr RT ca01.8b7c.0000 
+Aug 19 07:50:46.161 HYPERVISOR: exec_cmd: vm set_nvram RT 512 
+Aug 19 07:50:46.161 HYPERVISOR: exec_cmd: vm set_ram RT 512 
+Aug 19 07:50:46.162 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:50:46.162 HYPERVISOR: exec_cmd: vm slot_add_binding RT 1 0 PA-2FE-TX 
+Aug 19 07:50:46.162 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:50:46.162 HYPERVISOR: exec_cmd: vm slot_add_binding RT 2 0 PA-2FE-TX 
+Aug 19 07:52:38.488 HYPERVISOR: exec_cmd: nio create_udp udp-d66bd88d-9645-426f-91d7-ad4695731c3b 30002 127.0.0.1 30003 
+Aug 19 07:52:38.787 HYPERVISOR: exec_cmd: vm slot_add_nio_binding RT 0 0 udp-d66bd88d-9645-426f-91d7-ad4695731c3b 
+Aug 19 07:52:38.787 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:52:39.148 HYPERVISOR: exec_cmd: nio create_udp udp-81ffcb55-b5b3-45d3-b307-5e2efe0a46f1 30008 127.0.0.1 30009 
+Aug 19 07:52:39.152 HYPERVISOR: exec_cmd: vm slot_add_nio_binding RT 1 0 udp-81ffcb55-b5b3-45d3-b307-5e2efe0a46f1 
+Aug 19 07:52:39.152 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:52:39.517 HYPERVISOR: exec_cmd: nio create_udp udp-2623906e-e2d8-4ee7-b894-e47c53386509 30014 127.0.0.1 30015 
+Aug 19 07:52:39.520 HYPERVISOR: exec_cmd: vm slot_add_nio_binding RT 1 1 udp-2623906e-e2d8-4ee7-b894-e47c53386509 
+Aug 19 07:52:39.520 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:52:42.754 HYPERVISOR: exec_cmd: nio create_udp udp-3123d3f6-0fd5-4a54-9534-e0b78fb1332d 30073 127.0.0.1 30074 
+Aug 19 07:52:42.757 HYPERVISOR: exec_cmd: vm slot_add_nio_binding RT 2 0 udp-3123d3f6-0fd5-4a54-9534-e0b78fb1332d 
+Aug 19 07:52:42.758 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:52:50.836 HYPERVISOR: exec_cmd: vm set_ghost_status RT 2 
+Aug 19 07:52:50.837 HYPERVISOR: exec_cmd: vm set_ghost_file RT C:\Users\21692\GNS3\projects\stage_\project-files\dynamips\c7200-adventerprisek9-mz.124-24.T5.image-512.ghost 
+Aug 19 07:52:50.838 HYPERVISOR: exec_cmd: vm get_status RT 
+Aug 19 07:52:50.839 HYPERVISOR: exec_cmd: vm set_config RT configs\i1_startup-config.cfg 
+Aug 19 07:52:50.839 HYPERVISOR: exec_cmd: vm start RT 
+Aug 19 07:53:21.100 HYPERVISOR: exec_cmd: vm extract_config RT 

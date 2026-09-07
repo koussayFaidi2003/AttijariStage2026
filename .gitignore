@@ -1,0 +1,9 @@
+# VM & disk images
+*.vmdk
+*.iso
+*.mf
+*.ova
+*.ovf
+
+# GNS3 temp files
+*.gns3.bak
