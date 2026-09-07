@@ -16,7 +16,7 @@
 
 *Guide complet de déploiement, vérification et collecte de données pour l'infrastructure de monitoring FortiGate.*
 
-> 💡 **La VM Monitoring est disponible dans le dépôt :** [AttijariStage2026](https://github.com/koussayFaidi2003/AttijariStage2026)
+> 💡 **La VM Monitoring est disponible dans le dépôt :** [AttijariStage2026](https://drive.google.com/file/d/1bjXeURQdJguIPS20T2U5p_Iuaq8H9IOr/view?usp=sharing)
 
 </div>
 
