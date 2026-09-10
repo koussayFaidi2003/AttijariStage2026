@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.record="http:///orgomg/cwm/resource/record.ecore">
+  <TalendMetadata:DelimitedFileConnection xmi:id="_ie750KdtEfGEgvK86fs0fA" name="stg_interf" dataPackage="_ie8g4KdtEfGEgvK86fs0fA" Server="Localhost 127.0.0.1" FilePath="C:/interfaces.csv" Format="WINDOWS" Encoding="UTF-8" FieldSeparatorValue="&quot;;&quot;" RowSeparatorValue="&quot;\n&quot;" UseHeader="true" HeaderValue="1" FirstLineCaption="true"/>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_ie8g4KdtEfGEgvK86fs0fA" name="default" dataManager="_ie750KdtEfGEgvK86fs0fA">
+    <ownedElement xsi:type="TalendMetadata:MetadataTable" xmi:id="_ie8g4adtEfGEgvK86fs0fA" id="_cLuPUKdtEfGEgvK86fs0fA" label="metadata">
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g4qdtEfGEgvK86fs0fA" label="timestamp" length="16" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g46dtEfGEgvK86fs0fA" label="device" length="7" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g5KdtEfGEgvK86fs0fA" label="ip_address" length="13" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g5adtEfGEgvK86fs0fA" label="interface_index" length="2" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g5qdtEfGEgvK86fs0fA" label="interface_name" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g56dtEfGEgvK86fs0fA" label="interface_type" length="3" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g6KdtEfGEgvK86fs0fA" label="mtu" length="4" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g6adtEfGEgvK86fs0fA" label="speed_bps" length="10" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g6qdtEfGEgvK86fs0fA" label="mac_address" length="8" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g66dtEfGEgvK86fs0fA" label="admin_status" length="1" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_ie8g7KdtEfGEgvK86fs0fA" label="oper_status" length="1" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+    </ownedElement>
+  </orgomg.cwm.resource.record:RecordFile>
+</xmi:XMI>

@@ -1,0 +1,421 @@
+[ {
+  "baseItem" : {
+    "id" : "_0qMecKdvEfGEgvK86fs0fA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_system_metrics",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_5GnkMKqVEfGy4KezwQ_0Zg",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_VPN_Tunnels",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_5Ox7oKa5EfGc4LzXf8TCag",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_availability",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_7pKmQKdwEfGEgvK86fs0fA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_vpn_tunnels",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_9IM0QKdpEfGEgvK86fs0fA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_interface_traffic",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_BxQU8KdoEfGEgvK86fs0fA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_devices",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_HQQ3IKdvEfGEgvK86fs0fA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_routing_table",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_HTe9oKhIEfG7kKv3UgARUQ",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ - DIM_DEVICE",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_Interfaces",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_Lv1UgKhFEfG7kKv3UgARUQ",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_Devices",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_MtRH0KduEfGEgvK86fs0fA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_ospf_neighbors",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_P7SZYKqXEfGy4KezwQ_0Zg",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_Alerts",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_Anomalies",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_ROMbwKayEfGrJ_GniWDuyw",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_alerts",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_VseTAKa0EfGpmMHlHPaing",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_alerts",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_b1uMEKqMEfGy4KezwQ_0Zg",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ - DIM_DEVICE",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_Routing_Table",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_cXv18KdpEfGEgvK86fs0fA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_interface_status",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_eqSwUKa5EfGc4LzXf8TCag",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_3VsMsKaxEfGrJ_GniWDuyw - stg_anomalies",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_i2qn0KqjEfGy4KezwQ_0Zg",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ - DIM_DATE",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ - DIM_DEVICE",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ - DIM_INTERFACE",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_Interface_Status",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_System_Metrics",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_iP_TwKvfEfGOfYzMIQl6HQ",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ - DIM_DATE",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ - DIM_DEVICE",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ - DIM_INTERFACE",
+    "version" : "Latest",
+    "type" : "schema"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_Interface_Status",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_jsLjQKqSEfGy4KezwQ_0Zg",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_9QO3YKhEEfG7kKv3UgARUQ",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw - ETL_OSPF_Neighbors",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_knoEoKdtEfGEgvK86fs0fA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_E5cFkKayEfGrJ_GniWDuyw",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_ie5dkKdtEfGEgvK86fs0fA",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_ie5dkKdtEfGEgvK86fs0fA - metadata",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+} ]

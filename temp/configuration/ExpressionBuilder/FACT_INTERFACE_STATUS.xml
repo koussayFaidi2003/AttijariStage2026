@@ -1,0 +1,34 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<expression:EMFExpression xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:expression="http:///expression.ecore" id="tMap_1=>" expression="TalendDate.parseDate(&#xA;    &quot;yyyy-MM-dd&quot;,&#xA;    TalendDate.formatDate(&quot;yyyy-MM-dd&quot;, row1.timestamp)&#xA;)">
+  <variables name="row1.timestamp" value="null" talendType="id_Date" nullable="true"/>
+  <variables name="row1.device" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row1.ip_address" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row1.interface_index" value="null" talendType="id_Integer" nullable="true"/>
+  <variables name="row1.interface_name" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row1.admin_status" value="null" talendType="id_Integer" nullable="true"/>
+  <variables name="row1.oper_status" value="null" talendType="id_Integer" nullable="true"/>
+  <variables name="row1.status" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row5.interface_key" value="0" talendType="id_Integer"/>
+  <variables name="row5.interface_index" value="0" talendType="id_Integer"/>
+  <variables name="row5.interface_name" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row5.device_key" value="null" talendType="id_Integer" nullable="true"/>
+  <variables name="row2.device_key" value="0" talendType="id_Integer"/>
+  <variables name="row2.device_name" value="null" talendType="id_String"/>
+  <variables name="row2.ip_address" value="null" talendType="id_String"/>
+  <variables name="row2.sys_name" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row2.sys_description" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row2.sys_object_id" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row2.location" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row3.date_key" value="0" talendType="id_Integer"/>
+  <variables name="row3.full_date" value="null" talendType="id_Date"/>
+  <variables name="row3.jour" value="0" talendType="id_Short"/>
+  <variables name="row3.mois" value="0" talendType="id_Short"/>
+  <variables name="row3.nom_mois" value="null" talendType="id_String"/>
+  <variables name="row3.trimestre" value="0" talendType="id_Short"/>
+  <variables name="row3.annee" value="0" talendType="id_Short"/>
+  <variables name="row3.jour_semaine" value="null" talendType="id_String"/>
+  <variables name="row4.status_key" value="0" talendType="id_Integer"/>
+  <variables name="row4.status_code" value="null" talendType="id_String"/>
+  <variables name="row4.status_label" value="null" talendType="id_String" nullable="true"/>
+  <variables name="row4.status_category" value="null" talendType="id_String" nullable="true"/>
+</expression:EMFExpression>
