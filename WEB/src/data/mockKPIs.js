@@ -1,0 +1,98 @@
+// =========================================================
+// MOCK KPIs — Key Performance Indicators
+// =========================================================
+
+export const mockKPIs = {
+  networkHealth: {
+    id: 'networkHealth',
+    label: 'Network Health',
+    value: 94.2,
+    suffix: '%',
+    trend: 'up',
+    trendValue: '+2.4%',
+    icon: 'activity',
+    color: 'green',
+    sparkline: [88, 90, 87, 92, 91, 93, 94, 94],
+  },
+  availability: {
+    id: 'availability',
+    label: 'Availability',
+    value: 99.7,
+    suffix: '%',
+    trend: 'up',
+    trendValue: '+0.1%',
+    icon: 'checkCircle',
+    color: 'green',
+    sparkline: [99.5, 99.6, 99.4, 99.7, 99.6, 99.8, 99.7, 99.7],
+  },
+  performance: {
+    id: 'performance',
+    label: 'Performance',
+    value: 87.5,
+    suffix: '%',
+    trend: 'down',
+    trendValue: '-1.2%',
+    icon: 'zap',
+    color: 'blue',
+    sparkline: [89, 88, 90, 87, 86, 88, 87, 87],
+  },
+  security: {
+    id: 'security',
+    label: 'Security Score',
+    value: 91,
+    suffix: '/100',
+    trend: 'up',
+    trendValue: '+3',
+    icon: 'shield',
+    color: 'purple',
+    sparkline: [85, 87, 86, 88, 89, 90, 91, 91],
+  },
+  activeDevices: {
+    id: 'activeDevices',
+    label: 'Active Devices',
+    value: 3,
+    suffix: '/3',
+    trend: 'flat',
+    trendValue: '0',
+    icon: 'server',
+    color: 'cyan',
+    sparkline: [3, 3, 3, 3, 3, 3, 3, 3],
+  },
+  vpnTunnels: {
+    id: 'vpnTunnels',
+    label: 'VPN Tunnels',
+    value: 4,
+    suffix: '/4',
+    trend: 'up',
+    trendValue: '+1',
+    icon: 'lock',
+    color: 'blue',
+    sparkline: [3, 3, 4, 4, 3, 4, 4, 4],
+  },
+  ospfNeighbors: {
+    id: 'ospfNeighbors',
+    label: 'OSPF Neighbors',
+    value: 4,
+    suffix: '',
+    trend: 'flat',
+    trendValue: '0',
+    icon: 'link2',
+    color: 'green',
+    sparkline: [4, 4, 4, 4, 4, 4, 4, 4],
+  },
+  criticalAlerts: {
+    id: 'criticalAlerts',
+    label: 'Critical Alerts',
+    value: 2,
+    suffix: '',
+    trend: 'down',
+    trendValue: '-1',
+    icon: 'alertTriangle',
+    color: 'red',
+    sparkline: [5, 4, 3, 3, 4, 3, 2, 2],
+  },
+};
+
+export function getKPIsByPriority(priorityList) {
+  return priorityList.map(id => mockKPIs[id]).filter(Boolean);
+}
