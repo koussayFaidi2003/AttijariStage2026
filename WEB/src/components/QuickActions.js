@@ -7,7 +7,7 @@ import { navigate } from '../router.js';
 
 export function createQuickActions(actions = null) {
   const container = document.createElement('div');
-  container.className = 'grid grid-4';
+  container.className = 'grid grid-3';
   container.style.gap = 'var(--space-4)';
 
   const defaultActions = [
@@ -34,14 +34,6 @@ export function createQuickActions(actions = null) {
       icon: icons.barChart,
       route: '#/analytics',
       badge: 'Power BI',
-    },
-    {
-      id: 'reports',
-      label: 'Executive Reports',
-      desc: 'Audit logs, daily briefs & compliance',
-      icon: icons.fileText,
-      route: '#/reports',
-      badge: 'Daily Ready',
     }
   ];
 

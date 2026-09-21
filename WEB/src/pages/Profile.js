@@ -94,11 +94,11 @@ export function renderProfile(container) {
       <!-- Left: News Interests -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title" style="font-size: 15px;">Intelligence Topics & Radar Feeds</div>
+          <div class="card-title" style="font-size: 15px;">Intelligence Topics</div>
           <span class="badge badge-primary">Curated</span>
         </div>
         <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: var(--space-4);">
-          Topics highlighted on your Executive Cockpit and Global Radar briefing.
+          Topics highlighted on your Executive Cockpit briefing.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="topics-chips">
           ${['Cybersecurity', 'Network Infrastructure', 'Fintech Security', 'Cloud & SD-WAN', 'Banking Regulations', 'Tunisia Telecom', 'AI Operations'].map(tag => `

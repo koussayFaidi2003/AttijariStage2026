@@ -10,6 +10,7 @@ export const mockNews = [
     excerpt: 'Security researchers have identified a new wave of APT campaigns specifically targeting banking and financial networks across the MENA region with sophisticated lateral movement techniques.',
     date: '2026-09-18',
     region: 'MENA',
+    image: '/assets/APT10_targeting_methodology.png',
     featured: true,
     imageColor: '#ef4444',
   },
@@ -22,6 +23,7 @@ export const mockNews = [
     region: 'World',
     featured: false,
     imageColor: '#3b82f6',
+    image: '/assets/images.png',
   },
   {
     id: 3,
@@ -32,6 +34,7 @@ export const mockNews = [
     region: 'World',
     featured: false,
     imageColor: '#8b5cf6',
+    image: '/assets/next-generation-firewall-market.webp',
   },
   {
     id: 4,
@@ -42,6 +45,7 @@ export const mockNews = [
     region: 'Tunisia',
     featured: false,
     imageColor: '#22c55e',
+    image: '/assets/images (1).png',
   },
   {
     id: 5,
@@ -52,6 +56,7 @@ export const mockNews = [
     region: 'World',
     featured: false,
     imageColor: '#06b6d4',
+    image: '/assets/xenonstack-multicloud-strategy.webp',
   },
   {
     id: 6,
@@ -62,6 +67,7 @@ export const mockNews = [
     region: 'World',
     featured: false,
     imageColor: '#f59e0b',
+    image: '/assets/images.jpg',
   },
   {
     id: 7,

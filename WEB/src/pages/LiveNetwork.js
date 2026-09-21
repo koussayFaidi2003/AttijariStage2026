@@ -76,10 +76,10 @@ export function renderLiveNetwork(container) {
 
   // Handle device click -> SlidePanel with multi-tab inspection
   function handleDeviceClick(device) {
-    const devInterfaces = mockInterfaces.filter(i => i.device.toLowerCase() === device.name.toLowerCase());
-    const devVPN = mockVPN.filter(v => v.source.toLowerCase() === device.name.toLowerCase() || v.destination.toLowerCase() === device.name.toLowerCase());
-    const devOSPF = mockOSPF.filter(o => o.device.toLowerCase() === device.name.toLowerCase());
-    const devAlerts = mockAlerts.filter(a => a.deviceId === device.id || a.device.toLowerCase() === device.name.toLowerCase());
+    const devInterfaces = device.interfaces || [];
+    const devVPN = device.vpnTunnels || [];
+    const devOSPF = device.ospfNeighbors || [];
+    const devAlerts = device.alerts || [];
 
     openSlidePanel({
       title: `${device.name} — Node Inspection`,

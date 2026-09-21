@@ -5,14 +5,21 @@
 const STORAGE_KEY = 'nidp-theme';
 
 export function initTheme() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    setTheme(saved);
+  const savedTheme = localStorage.getItem(STORAGE_KEY);
+  if (savedTheme) {
+    setTheme(savedTheme);
   } else {
     // Check system preference
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     setTheme(prefersDark ? 'dark' : 'dark'); // Default dark
   }
+
+  // Accessibility
+  const highContrast = localStorage.getItem('highContrast') === 'true';
+  const textSize = localStorage.getItem('textSize') || 'default';
+  
+  document.documentElement.setAttribute('data-high-contrast', highContrast);
+  document.documentElement.setAttribute('data-text-size', textSize);
 }
 
 export function setTheme(theme) {

@@ -74,33 +74,40 @@ export function renderSettings(container) {
         </div>
       </div>
 
-      <!-- Section 2: Supervision Thresholds -->
+      <!-- Section 2: Accessibility -->
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Supervision & Anomaly Thresholds</div>
-            <div class="card-subtitle">Values triggering warning and critical state escalations across FortiGates</div>
+            <div class="card-title">Accessibility & Comfort</div>
+            <div class="card-subtitle">Adjust the portal's visibility to suit your needs</div>
           </div>
-          <span class="badge badge-warning">NOC Rules</span>
+          <span class="badge badge-info">Accessibility</span>
         </div>
 
-        <div class="grid grid-3" style="gap: var(--space-4);">
-          <div class="form-group">
-            <label class="form-label" for="thresh-cpu">CPU Alert Threshold (%)</label>
-            <input type="number" class="form-input" id="thresh-cpu" value="85" min="50" max="95" />
-            <div style="font-size: 11px; color: var(--color-text-muted);">Trigger critical alert when exceeded</div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-5);">
+          <!-- High Contrast -->
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-weight: 600; font-size: 14px;">High Contrast Mode</div>
+              <div style="font-size: 12px; color: var(--color-text-muted);">Increase contrast ratio for better readability of text and charts.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-high-contrast" ${localStorage.getItem('highContrast') === 'true' ? 'checked' : ''} />
+              <span class="toggle-slider"></span>
+            </label>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="thresh-mem">Memory Threshold (%)</label>
-            <input type="number" class="form-input" id="thresh-mem" value="80" min="50" max="95" />
-            <div style="font-size: 11px; color: var(--color-text-muted);">Flag memory pool saturation</div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="thresh-lat">VPN Latency SLA (ms)</label>
-            <input type="number" class="form-input" id="thresh-lat" value="40" min="10" max="150" />
-            <div style="font-size: 11px; color: var(--color-text-muted);">Max permissible tunnel latency</div>
+          <!-- Text Size -->
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-border); padding-top: var(--space-4);">
+            <div>
+              <div style="font-weight: 600; font-size: 14px;">Text Size</div>
+              <div style="font-size: 12px; color: var(--color-text-muted);">Adjust the global font size of the application.</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-sm ${localStorage.getItem('textSize') === 'small' ? 'btn-primary' : 'btn-secondary'}" id="btn-text-decrease">A- (Smaller)</button>
+              <button class="btn btn-sm ${!localStorage.getItem('textSize') || localStorage.getItem('textSize') === 'default' ? 'btn-primary' : 'btn-secondary'}" id="btn-text-default">Default</button>
+              <button class="btn btn-sm ${localStorage.getItem('textSize') === 'large' ? 'btn-primary' : 'btn-secondary'}" id="btn-text-increase">A+ (Larger)</button>
+            </div>
           </div>
         </div>
       </div>
@@ -161,27 +168,26 @@ export function renderSettings(container) {
     renderSettings(container);
   });
 
-  // Test DB connection button
-  const testBtn = container.querySelector('#btn-test-db-connection');
-  testBtn.addEventListener('click', () => {
-    testBtn.innerHTML = `<span>Validating SQL handshake...</span>`;
-    setTimeout(() => {
-      testBtn.innerHTML = `${icons.checkCircle} <span style="color: var(--color-healthy);">Schema Bridge Validated (Mock 200 OK)</span>`;
-      setTimeout(() => {
-        testBtn.innerHTML = `${icons.zap} <span>Test Connection Bridge</span>`;
-      }, 2500);
-    }, 700);
+  // Accessibility High Contrast
+  const hcToggle = container.querySelector('#toggle-high-contrast');
+  hcToggle.addEventListener('change', (e) => {
+    localStorage.setItem('highContrast', e.target.checked);
+    document.documentElement.setAttribute('data-high-contrast', e.target.checked);
   });
 
-  // Save changes button
-  const saveBtn = container.querySelector('#btn-save-settings');
-  saveBtn.addEventListener('click', () => {
-    saveBtn.innerHTML = `<span>Saving...</span>`;
-    setTimeout(() => {
-      saveBtn.innerHTML = `${icons.checkCircle} <span>Settings Saved</span>`;
-      setTimeout(() => {
-        saveBtn.innerHTML = `${icons.checkCircle} <span>Save Changes</span>`;
-      }, 1500);
-    }, 400);
-  });
+  // Text Size
+  const btnDec = container.querySelector('#btn-text-decrease');
+  const btnDef = container.querySelector('#btn-text-default');
+  const btnInc = container.querySelector('#btn-text-increase');
+
+  const setTextSize = (size) => {
+    localStorage.setItem('textSize', size);
+    document.documentElement.setAttribute('data-text-size', size);
+    renderSettings(container);
+  };
+
+  btnDec.addEventListener('click', () => setTextSize('small'));
+  btnDef.addEventListener('click', () => setTextSize('default'));
+  btnInc.addEventListener('click', () => setTextSize('large'));
+
 }

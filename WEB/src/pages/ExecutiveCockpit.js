@@ -4,7 +4,6 @@
 
 import { getState } from '../state.js';
 import { getRoleConfig } from '../utils/roleConfig.js';
-import { mockKPIs, getKPIsByPriority } from '../data/mockKPIs.js';
 import { mockAlerts } from '../data/mockAlerts.js';
 import { mockNews } from '../data/mockNews.js';
 import { createKPICard } from '../components/KPICard.js';
@@ -18,6 +17,8 @@ import { openModal } from '../components/Modal.js';
 import { getGreeting, formatDate } from '../utils/formatters.js';
 import { icons } from '../utils/icons.js';
 import { navigate } from '../router.js';
+
+const API_BASE = 'http://localhost:3000';
 
 export function renderExecutiveCockpit(container) {
   const state = getState();
@@ -42,7 +43,7 @@ export function renderExecutiveCockpit(container) {
           <span style="color: var(--color-border);">&bull;</span>
           <span class="page-header-status healthy">
             <span class="status-dot healthy"></span>
-            <span>All 3 FortiGates Online</span>
+            <span id="header-node-count">Loading Devices...</span>
           </span>
         </div>
       </div>
@@ -74,8 +75,8 @@ export function renderExecutiveCockpit(container) {
       <div class="card" style="display: flex; flex-direction: column;">
         <div class="card-header">
           <div>
-            <div class="card-title">Aggregated WAN Throughput (24h)</div>
-            <div class="card-subtitle">Bandwidth metrics across SiegeFW, AG1FW & AG2FW</div>
+            <div class="card-title">Aggregated WAN Throughput — Lifetime</div>
+            <div class="card-subtitle">Historical bandwidth across all monitored devices</div>
           </div>
           <span class="badge badge-primary">Mbps</span>
         </div>
@@ -89,9 +90,9 @@ export function renderExecutiveCockpit(container) {
         <div class="card-header">
           <div>
             <div class="card-title">Cluster Traffic Distribution</div>
-            <div class="card-subtitle">Proportion of corporate sessions by FortiGate node</div>
+            <div class="card-subtitle">Throughput proportion by device</div>
           </div>
-          <span class="badge badge-info">3 Nodes</span>
+          <span class="badge badge-info" id="dist-node-count">Loading...</span>
         </div>
         <div style="position: relative; height: 260px; width: 100%;">
           <canvas id="cockpit-distribution-chart"></canvas>
@@ -132,38 +133,129 @@ export function renderExecutiveCockpit(container) {
     </div>
   `;
 
-  // Render KPIs ordered by role priority
-  const kpiGrid = container.querySelector('#kpi-grid');
-  const prioritizedKpis = getKPIsByPriority(roleCfg.kpiPriority);
-  prioritizedKpis.forEach(kpi => {
-    kpiGrid.appendChild(createKPICard(kpi));
-  });
-
-  // Render Charts
+  // ── Chart instances (need refs to destroy on unmount) ───
   let telemetryChart = null;
   let distChart = null;
 
-  const canvasTel = container.querySelector('#cockpit-telemetry-chart');
-  if (canvasTel) {
-    const hours = ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'];
-    telemetryChart = createAreaChart(canvasTel, {
-      labels: hours,
-      yUnit: ' Mbps',
-      datasets: [
-        { label: 'SiegeFW (Hub)', data: [120, 110, 145, 380, 420, 390, 280, 190], color: '#3b82f6' },
-        { label: 'AG1FW (Branch 1)', data: [45, 30, 60, 140, 160, 150, 110, 70], color: '#10b981' },
-        { label: 'AG2FW (Branch 2)', data: [65, 50, 80, 210, 240, 230, 160, 95], color: '#f59e0b' }
-      ]
-    });
+  // ── KPI Grid: show skeleton placeholders while loading ──
+  const kpiGrid = container.querySelector('#kpi-grid');
+  for (let i = 0; i < 8; i++) {
+    const skeleton = document.createElement('div');
+    skeleton.className = 'kpi-card';
+    skeleton.style.cssText = 'animation: pulse 1.5s ease-in-out infinite; opacity: 0.4; min-height: 110px;';
+    skeleton.innerHTML = '<div style="background: var(--color-border); border-radius: 6px; height: 12px; width: 60%; margin-bottom: 12px;"></div>' +
+      '<div style="background: var(--color-border); border-radius: 6px; height: 28px; width: 40%; margin-bottom: 8px;"></div>' +
+      '<div style="background: var(--color-border); border-radius: 6px; height: 10px; width: 30%;"></div>';
+    kpiGrid.appendChild(skeleton);
   }
 
+  // ── Fetch KPIs from API ──────────────────────────────────
+  fetch(`${API_BASE}/api/kpis`)
+    .then(r => r.json())
+    .then(({ success, data, error }) => {
+      kpiGrid.innerHTML = '';
+      if (!success) throw new Error(error);
+
+      // Update header badge
+      const deviceKpi = data.find(k => k.id === 'devices');
+      const headerCount = container.querySelector('#header-node-count');
+      if (headerCount && deviceKpi) {
+        headerCount.textContent = `All ${deviceKpi.value} Devices Online`;
+      }
+
+      data.forEach(kpi => kpiGrid.appendChild(createKPICard(kpi)));
+    })
+    .catch(err => {
+      kpiGrid.innerHTML = `
+        <div class="card" style="grid-column: 1/-1; text-align: center; color: var(--color-danger); padding: var(--space-6);">
+          <div style="font-size: 24px; margin-bottom: 8px;">⚠️</div>
+          <div style="font-weight: 600; margin-bottom: 4px;">Cannot connect to API backend</div>
+          <div style="font-size: 12px; color: var(--color-text-muted);">Make sure the API server is running: <code>cd API && npm start</code></div>
+          <div style="font-size: 11px; color: var(--color-text-muted); margin-top: 4px;">${err.message}</div>
+        </div>`;
+      console.error('[ExecutiveCockpit] /api/kpis error:', err);
+    });
+
+  // ── Fetch Telemetry for area chart ───────────────────────
+  const canvasTel = container.querySelector('#cockpit-telemetry-chart');
+  if (canvasTel) {
+    fetch(`${API_BASE}/api/telemetry`)
+      .then(r => r.json())
+      .then(({ success, data }) => {
+        if (!success || !data?.length) throw new Error('No telemetry data');
+
+        // Build X-axis labels: "MM-DD HH:00" for full lifetime view
+        const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+        const deviceMap = {};
+
+        data.forEach(row => {
+          if (!deviceMap[row.device_name]) deviceMap[row.device_name] = {};
+          // Use date + hour as unique key for X-axis
+          const dateShort = (row.date_label || '').slice(5); // "MM-DD"
+          const key = `${dateShort} ${String(row.heure).padStart(2,'0')}h`;
+          deviceMap[row.device_name][key] = (deviceMap[row.device_name][key] || 0) + parseFloat(row.throughput_mbps || 0);
+        });
+
+        // Collect all unique time labels in order
+        const allLabels = [...new Set(
+          data.map(r => {
+            const dateShort = (r.date_label || '').slice(5);
+            return `${dateShort} ${String(r.heure).padStart(2,'0')}h`;
+          })
+        )];
+
+        const datasets = Object.entries(deviceMap).slice(0, 5).map(([name, timeData], i) => ({
+          label: name,
+          data: allLabels.map(l => parseFloat((timeData[l] || 0).toFixed(2))),
+          color: colors[i % colors.length],
+        }));
+
+        telemetryChart = createAreaChart(canvasTel, {
+          labels: allLabels.length ? allLabels : ['No data'],
+          yUnit: ' Mbps',
+          datasets: datasets.length ? datasets : [{ label: 'Network', data: [0], color: '#3b82f6' }],
+        });
+
+        // Update distribution badge
+        const badge = container.querySelector('#dist-node-count');
+        if (badge) badge.textContent = `${Object.keys(deviceMap).length} Devices`;
+      })
+      .catch(() => {
+        // Fallback: draw empty chart
+        telemetryChart = createAreaChart(canvasTel, {
+          labels: ['00:00','06:00','12:00','18:00'],
+          yUnit: ' Mbps',
+          datasets: [{ label: 'No API data', data: [0,0,0,0], color: '#3b82f6' }],
+        });
+      });
+  }
+
+  // ── Fetch Devices for distribution doughnut chart ────────
   const canvasDist = container.querySelector('#cockpit-distribution-chart');
   if (canvasDist) {
-    distChart = createDoughnutChart(canvasDist, {
-      labels: ['SiegeFW Hub (54%)', 'AG2FW Branch 2 (28%)', 'AG1FW Branch 1 (18%)'],
-      data: [54, 28, 18],
-      colors: ['#3b82f6', '#f59e0b', '#10b981']
-    });
+    fetch(`${API_BASE}/api/devices`)
+      .then(r => r.json())
+      .then(({ success, data }) => {
+        if (!success || !data?.length) throw new Error('No device data');
+        const colors = ['#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#ef4444', '#06b6d4'];
+        const labels = data.slice(0, 7).map(d => d.device_name || d.ip_address);
+        const values = data.slice(0, 7).map(d => parseFloat(d.active_sessions || 1));
+        const total = values.reduce((a, b) => a + b, 0) || 1;
+        const pctLabels = labels.map((l, i) => `${l} (${Math.round(values[i] / total * 100)}%)`);
+
+        distChart = createDoughnutChart(canvasDist, {
+          labels: pctLabels,
+          data: values,
+          colors: colors.slice(0, labels.length),
+        });
+      })
+      .catch(() => {
+        distChart = createDoughnutChart(canvasDist, {
+          labels: ['No API data'],
+          data: [100],
+          colors: ['#3b82f6'],
+        });
+      });
   }
 
   // Render Alerts (Top 3)

@@ -15,8 +15,6 @@ import { renderDecisionCenter } from './pages/DecisionCenter.js';
 import { renderAnalyticsLab } from './pages/AnalyticsLab.js';
 import { renderLiveNetwork } from './pages/LiveNetwork.js';
 import { renderCommandCenter } from './pages/CommandCenter.js';
-import { renderGlobalRadar } from './pages/GlobalRadar.js';
-import { renderExecutiveReports } from './pages/ExecutiveReports.js';
 import { renderProfile } from './pages/Profile.js';
 import { renderSettings } from './pages/Settings.js';
 
@@ -33,8 +31,6 @@ registerRoute('#/decision', renderDecisionCenter);
 registerRoute('#/analytics', renderAnalyticsLab);
 registerRoute('#/network', renderLiveNetwork);
 registerRoute('#/command', renderCommandCenter);
-registerRoute('#/radar', renderGlobalRadar);
-registerRoute('#/reports', renderExecutiveReports);
 registerRoute('#/profile', renderProfile);
 registerRoute('#/settings', renderSettings);
 

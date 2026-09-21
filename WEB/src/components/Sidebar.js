@@ -28,13 +28,6 @@ export function createSidebar() {
       ]
     },
     {
-      title: 'Intelligence',
-      items: [
-        { label: 'Global Radar', route: '#/radar', icon: icons.radar },
-        { label: 'Executive Reports', route: '#/reports', icon: icons.fileText },
-      ]
-    },
-    {
       title: 'System',
       items: [
         { label: 'My Profile', route: '#/profile', icon: icons.user },

@@ -21,8 +21,6 @@ export function createTopbar() {
     '#/analytics': { title: 'Analytics Lab', crumb: 'Business Intelligence / Power BI' },
     '#/network': { title: 'Live Network Topology', crumb: 'GNS3 Cluster / Infrastructure' },
     '#/command': { title: 'Command Center', crumb: 'Operations / Telemetry & Interfaces' },
-    '#/radar': { title: 'Global Radar', crumb: 'Intelligence / Cybersecurity & News' },
-    '#/reports': { title: 'Executive Reports', crumb: 'Governance / Periodic Audits' },
     '#/profile': { title: 'User Profile', crumb: 'Account / Preferences' },
     '#/settings': { title: 'Portal Settings', crumb: 'System / Configuration' },
   };

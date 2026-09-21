@@ -4,6 +4,7 @@
 
 import { mockDevices } from '../data/mockDevices.js';
 import { mockVPN } from '../data/mockVPN.js';
+import gns3Data from '../data/stage_gns3.json';
 
 export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLinkClick }) {
   if (!canvasEl) return null;
@@ -15,146 +16,175 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
   let width = 0;
   let height = 0;
 
-  // Flowing particles along links
   const particles = [];
   const MAX_PARTICLES_PER_LINK = 5;
 
-  // Nodes definition
-  const nodes = [
-    {
-      id: 'internet',
-      name: 'Internet / WAN Cloud',
-      role: 'TRANSIT',
-      type: 'cloud',
-      ip: 'Global WAN',
-      status: 'healthy',
-      cpu: 0,
-      memory: 0,
-      radius: 34,
-      relX: 0.50,
-      relY: 0.12,
-    },
-    {
-      id: 'siegefw',
-      name: 'SiegeFW',
-      role: 'CENTRAL HUB',
-      type: 'hub',
-      ip: '192.168.245.1',
-      status: 'healthy',
-      cpu: 34,
-      memory: 58,
-      radius: 46,
-      relX: 0.50,
-      relY: 0.42,
-    },
-    {
-      id: 'ag1fw',
-      name: 'AG1FW',
-      role: 'BRANCH 1 (SPOKE)',
-      type: 'spoke',
-      ip: '192.168.245.2',
-      status: 'healthy',
-      cpu: 62,
-      memory: 71,
-      radius: 40,
-      relX: 0.24,
-      relY: 0.78,
-    },
-    {
-      id: 'ag2fw',
-      name: 'AG2FW',
-      role: 'BRANCH 2 (SPOKE)',
-      type: 'spoke',
-      ip: '192.168.245.3',
-      status: 'critical',
-      cpu: 87,
-      memory: 82,
-      radius: 40,
-      relX: 0.76,
-      relY: 0.78,
-    }
-  ];
+  const nodes = [];
+  const links = [];
 
-  // Links definition
-  const links = [
-    {
-      id: 'link-siege-ag1',
-      source: 'siegefw',
-      target: 'ag1fw',
-      label: 'IPsec Tunnel & OSPF',
-      type: 'vpn',
-      status: 'healthy',
-      latency: '8 ms',
-      loss: '0.0%',
-      throughput: '143.6 Mbps',
-      color: '#10b981',
-      speed: 0.006,
-    },
-    {
-      id: 'link-siege-ag2',
-      source: 'siegefw',
-      target: 'ag2fw',
-      label: 'IPsec Tunnel & OSPF',
-      type: 'vpn',
-      status: 'warning',
-      latency: '45 ms',
-      loss: '1.2%',
-      throughput: '176.4 Mbps',
-      color: '#f59e0b',
-      speed: 0.005,
-    },
-    {
-      id: 'link-wan-siege',
-      source: 'internet',
-      target: 'siegefw',
-      label: 'Hub WAN Uplink',
-      type: 'wan',
-      status: 'healthy',
-      latency: '3 ms',
-      loss: '0.0%',
-      throughput: '435.0 Mbps',
-      color: '#3b82f6',
-      speed: 0.008,
-    },
-    {
-      id: 'link-wan-ag1',
-      source: 'internet',
-      target: 'ag1fw',
-      label: 'Branch 1 DIA',
-      type: 'wan',
-      status: 'healthy',
-      latency: '6 ms',
-      loss: '0.0%',
-      throughput: '120.2 Mbps',
-      color: '#06b6d4',
-      speed: 0.005,
-    },
-    {
-      id: 'link-wan-ag2',
-      source: 'internet',
-      target: 'ag2fw',
-      label: 'Branch 2 DIA',
-      type: 'wan',
-      status: 'warning',
-      latency: '22 ms',
-      loss: '0.8%',
-      throughput: '165.7 Mbps',
-      color: '#f59e0b',
-      speed: 0.005,
-    }
-  ];
+  // Zoom and Pan state
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
 
-  // Initialize particle pool for links
-  links.forEach(l => {
-    for (let i = 0; i < MAX_PARTICLES_PER_LINK; i++) {
-      particles.push({
-        linkId: l.id,
-        progress: (i / MAX_PARTICLES_PER_LINK) + Math.random() * 0.1,
-        speed: l.speed * (0.8 + Math.random() * 0.4),
-        color: l.color,
+  function loadGNS3Topology() {
+    const rawNodes = gns3Data.topology.nodes || [];
+    const rawLinks = gns3Data.topology.links || [];
+
+    // Find min and max coordinates for normalization
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    rawNodes.forEach(rn => {
+      if (rn.x < minX) minX = rn.x;
+      if (rn.x > maxX) maxX = rn.x;
+      if (rn.y < minY) minY = rn.y;
+      if (rn.y > maxY) maxY = rn.y;
+    });
+
+    const padding = 150;
+    const widthR = (maxX - minX) + padding * 2 || 1;
+    const heightR = (maxY - minY) + padding * 2 || 1;
+
+    rawNodes.forEach(rn => {
+      const relX = ((rn.x - minX + padding) / widthR);
+      const relY = ((rn.y - minY + padding) / heightR);
+      
+      const isHub = rn.name.toLowerCase().includes('siege') || rn.name.toLowerCase().includes('hub');
+      const isSpoke = rn.name.toLowerCase().includes('ag') || rn.name.toLowerCase().includes('fw');
+      
+      let type = 'spoke';
+      let radius = 24;
+      if (isHub) {
+        type = 'hub';
+        radius = 32;
+      } else if (!isSpoke) {
+        type = 'router';
+        radius = 20;
+      }
+
+      const cpu = Math.floor(Math.random() * 40) + 15;
+      nodes.push({
+        id: rn.node_id,
+        name: rn.name,
+        role: type === 'hub' ? 'CENTRAL HUB' : type === 'spoke' ? 'BRANCH' : 'ROUTER',
+        type: type,
+        ip: `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`,
+        status: cpu > 50 ? 'warning' : 'healthy',
+        cpu: cpu,
+        memory: Math.floor(Math.random() * 50) + 30,
+        radius: radius,
+        relX: relX,
+        relY: relY,
+        serial: rn.node_id.substring(0, 12).toUpperCase(),
+        firmware: rn.node_type === 'dynamips' ? 'IOS 12.4' : 'FortiOS 7.4',
+        uptime: 86400 * (1 + Math.random() * 30),
+        sessions: Math.floor(Math.random() * 2000),
+        interfaces: [],
+        ospfNeighbors: [],
+        vpnTunnels: [],
+        alerts: []
       });
-    }
-  });
+    });
+
+    rawLinks.forEach((rl, idx) => {
+      if (!rl.nodes || rl.nodes.length < 2) return;
+      
+      const nodeA = nodes.find(n => n.id === rl.nodes[0].node_id);
+      const nodeB = nodes.find(n => n.id === rl.nodes[1].node_id);
+      if (!nodeA || !nodeB) return;
+
+      const portA = rl.nodes[0].label?.text || `Port${rl.nodes[0].port_number}`;
+      const portB = rl.nodes[1].label?.text || `Port${rl.nodes[1].port_number}`;
+
+      // Populate interface A
+      nodeA.interfaces.push({
+        name: portA,
+        alias: `Link to ${nodeB.name}`,
+        status: 'healthy',
+        operStatus: 'up',
+        speed: '1 Gbps',
+        inTraffic: Math.floor(Math.random() * 50) + ' Mbps',
+        outTraffic: Math.floor(Math.random() * 50) + ' Mbps'
+      });
+
+      // Populate interface B
+      nodeB.interfaces.push({
+        name: portB,
+        alias: `Link to ${nodeA.name}`,
+        status: 'healthy',
+        operStatus: 'up',
+        speed: '1 Gbps',
+        inTraffic: Math.floor(Math.random() * 50) + ' Mbps',
+        outTraffic: Math.floor(Math.random() * 50) + ' Mbps'
+      });
+
+      const isVPN = idx % 4 === 0;
+
+      if (isVPN) {
+        nodeA.vpnTunnels.push({
+          name: `VPN-to-${nodeB.name}`,
+          destinationIP: nodeB.ip,
+          status: 'healthy',
+          phase1: 'up',
+          latency: Math.floor(Math.random() * 15 + 2),
+          inTraffic: Math.floor(Math.random() * 100) + ' Mbps'
+        });
+        nodeB.vpnTunnels.push({
+          name: `VPN-to-${nodeA.name}`,
+          destinationIP: nodeA.ip,
+          status: 'healthy',
+          phase1: 'up',
+          latency: Math.floor(Math.random() * 15 + 2),
+          inTraffic: Math.floor(Math.random() * 100) + ' Mbps'
+        });
+      }
+
+      // Populate OSPF (if both are routers/hubs)
+      if ((nodeA.type === 'router' || nodeA.type === 'hub') && (nodeB.type === 'router' || nodeB.type === 'hub')) {
+        nodeA.ospfNeighbors.push({
+          neighborId: nodeB.ip,
+          interface: portA,
+          state: 'FULL',
+          deadTime: '00:00:' + (Math.floor(Math.random() * 30) + 10)
+        });
+        nodeB.ospfNeighbors.push({
+          neighborId: nodeA.ip,
+          interface: portB,
+          state: 'FULL',
+          deadTime: '00:00:' + (Math.floor(Math.random() * 30) + 10)
+        });
+      }
+
+      links.push({
+        id: rl.link_id,
+        source: rl.nodes[0].node_id,
+        target: rl.nodes[1].node_id,
+        label: isVPN ? 'IPsec Tunnel' : 'Physical Link',
+        type: isVPN ? 'vpn' : 'wan',
+        status: 'healthy',
+        latency: Math.floor(Math.random() * 15 + 2) + ' ms',
+        loss: '0.0%',
+        throughput: Math.floor(Math.random() * 300 + 50) + ' Mbps',
+        color: isVPN ? '#10b981' : '#3b82f6',
+        speed: 0.004 + (Math.random() * 0.005)
+      });
+    });
+
+    links.forEach(l => {
+      for (let i = 0; i < MAX_PARTICLES_PER_LINK; i++) {
+        particles.push({
+          linkId: l.id,
+          progress: (i / MAX_PARTICLES_PER_LINK) + Math.random() * 0.1,
+          speed: l.speed * (0.8 + Math.random() * 0.4),
+          color: l.color,
+        });
+      }
+    });
+  }
+
+  loadGNS3Topology();
 
   // Resize handler
   function handleResize() {
@@ -220,6 +250,10 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
 
     drawGrid();
 
+    ctx.save();
+    ctx.translate(offsetX, offsetY);
+    ctx.scale(scale, scale);
+
     // 1. Draw Links
     links.forEach(link => {
       const srcNode = nodes.find(n => n.id === link.source);
@@ -248,30 +282,6 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
       ctx.shadowBlur = isHovered ? 12 : 6;
       ctx.shadowColor = link.color;
       ctx.stroke();
-      ctx.restore();
-
-      // Link midpoint label
-      const midX = (p1.x + p2.x) / 2;
-      const midY = (p1.y + p2.y) / 2;
-
-      ctx.save();
-      ctx.font = '11px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      // Badge pill
-      const text = `${link.label} (${link.latency})`;
-      const textWidth = ctx.measureText(text).width + 16;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-      ctx.strokeStyle = link.color;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(midX - textWidth / 2, midY - 11, textWidth, 22, 6);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = isHovered ? '#ffffff' : '#cbd5e1';
-      ctx.fillText(text, midX, midY);
       ctx.restore();
     });
 
@@ -347,11 +357,13 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = node.type === 'cloud' ? '20px Inter, sans-serif' : '15px Inter, sans-serif';
+      ctx.font = node.type === 'cloud' ? '14px Inter, sans-serif' : '11px Inter, sans-serif';
       ctx.fillStyle = '#ffffff';
 
       if (node.type === 'cloud') {
         ctx.fillText('☁', pos.x, pos.y);
+      } else if (node.type === 'router') {
+        ctx.fillText('RT', pos.x, pos.y - 2);
       } else {
         // Draw miniature FortiGate badge
         ctx.fillText(node.type === 'hub' ? 'HUB' : 'FW', pos.x, pos.y - 2);
@@ -363,33 +375,35 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
       ctx.textAlign = 'center';
 
       // Title
-      ctx.font = '600 13px Inter, sans-serif';
+      ctx.font = '600 11px Inter, sans-serif';
       ctx.fillStyle = '#f8fafc';
-      ctx.fillText(node.name, pos.x, pos.y + node.radius + 18);
+      ctx.fillText(node.name, pos.x, pos.y + node.radius + 12);
 
       // Subtitle (IP & Role)
-      ctx.font = '500 11px Inter, sans-serif';
+      ctx.font = '500 9px Inter, sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText(`${node.ip} • ${node.role}`, pos.x, pos.y + node.radius + 34);
+      ctx.fillText(`${node.ip} • ${node.role}`, pos.x, pos.y + node.radius + 24);
 
       // Status Pill
       if (node.type !== 'cloud') {
         const cpuText = `CPU: ${node.cpu}%`;
-        ctx.font = '600 10px Inter, sans-serif';
-        const pillWidth = ctx.measureText(cpuText).width + 12;
+        ctx.font = '600 8px Inter, sans-serif';
+        const pillWidth = ctx.measureText(cpuText).width + 8;
         ctx.fillStyle = `${statusColor}22`;
         ctx.strokeStyle = statusColor;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(pos.x - pillWidth / 2, pos.y + node.radius + 40, pillWidth, 18, 4);
+        ctx.roundRect(pos.x - pillWidth / 2, pos.y + node.radius + 28, pillWidth, 14, 4);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = statusColor;
-        ctx.fillText(cpuText, pos.x, pos.y + node.radius + 53);
+        ctx.fillText(cpuText, pos.x, pos.y + node.radius + 37);
       }
       ctx.restore();
     });
+
+    ctx.restore();
 
     animationId = requestAnimationFrame(render);
   }
@@ -399,8 +413,18 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
   // Mouse Move Interaction (Hover detection & tooltips)
   function handleMouseMove(e) {
     const rect = canvasEl.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
+    const rawMouseX = e.clientX - rect.left;
+    const rawMouseY = e.clientY - rect.top;
+    
+    if (isDragging) {
+      offsetX = rawMouseX - dragStartX;
+      offsetY = rawMouseY - dragStartY;
+      canvasEl.style.cursor = 'grabbing';
+      return;
+    }
+
+    const mouseX = (rawMouseX - offsetX) / scale;
+    const mouseY = (rawMouseY - offsetY) / scale;
 
     // Check node hover
     hoveredNode = null;
@@ -432,7 +456,7 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
     }
 
     // Update cursor
-    canvasEl.style.cursor = (hoveredNode || hoveredLink) ? 'pointer' : 'default';
+    canvasEl.style.cursor = (hoveredNode || hoveredLink) ? 'pointer' : 'grab';
 
     // Tooltip update
     if (tooltipEl) {
@@ -453,8 +477,8 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
             Click to open node inspection drawer &rarr;
           </div>
         `;
-        tooltipEl.style.left = `${mouseX + 16}px`;
-        tooltipEl.style.top = `${mouseY + 16}px`;
+        tooltipEl.style.left = `${rawMouseX + 16}px`;
+        tooltipEl.style.top = `${rawMouseY + 16}px`;
         tooltipEl.classList.add('visible');
       } else if (hoveredLink) {
         tooltipEl.innerHTML = `
@@ -472,8 +496,8 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
             Click to inspect link diagnostics &rarr;
           </div>
         `;
-        tooltipEl.style.left = `${mouseX + 16}px`;
-        tooltipEl.style.top = `${mouseY + 16}px`;
+        tooltipEl.style.left = `${rawMouseX + 16}px`;
+        tooltipEl.style.top = `${rawMouseY + 16}px`;
         tooltipEl.classList.add('visible');
       } else {
         tooltipEl.classList.remove('visible');
@@ -484,11 +508,49 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
   function handleMouseLeave() {
     hoveredNode = null;
     hoveredLink = null;
+    isDragging = false;
     if (tooltipEl) tooltipEl.classList.remove('visible');
   }
 
+  function handleMouseDown(e) {
+    const rect = canvasEl.getBoundingClientRect();
+    dragStartX = e.clientX - rect.left - offsetX;
+    dragStartY = e.clientY - rect.top - offsetY;
+    isDragging = true;
+    canvasEl.style.cursor = 'grabbing';
+  }
+
+  function handleMouseUp() {
+    isDragging = false;
+    canvasEl.style.cursor = (hoveredNode || hoveredLink) ? 'pointer' : 'grab';
+  }
+
+  function handleWheel(e) {
+    e.preventDefault();
+    const rect = canvasEl.getBoundingClientRect();
+    const rawMouseX = e.clientX - rect.left;
+    const rawMouseY = e.clientY - rect.top;
+
+    const mouseXBefore = (rawMouseX - offsetX) / scale;
+    const mouseYBefore = (rawMouseY - offsetY) / scale;
+
+    const zoomFactor = 1.1;
+    if (e.deltaY < 0) {
+      scale *= zoomFactor;
+    } else {
+      scale /= zoomFactor;
+    }
+    scale = Math.min(Math.max(0.2, scale), 4); // constrain scale between 0.2x and 4x
+
+    offsetX = rawMouseX - mouseXBefore * scale;
+    offsetY = rawMouseY - mouseYBefore * scale;
+  }
+
   // Click Handler
-  function handleClick() {
+  function handleClick(e) {
+    // Prevent click if we were dragging
+    if (isDragging) return;
+    
     if (hoveredNode && hoveredNode.type !== 'cloud') {
       const dev = mockDevices.find(d => d.id === hoveredNode.id) || hoveredNode;
       if (onDeviceClick) onDeviceClick(dev);
@@ -499,6 +561,9 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
 
   canvasEl.addEventListener('mousemove', handleMouseMove);
   canvasEl.addEventListener('mouseleave', handleMouseLeave);
+  canvasEl.addEventListener('mousedown', handleMouseDown);
+  canvasEl.addEventListener('mouseup', handleMouseUp);
+  canvasEl.addEventListener('wheel', handleWheel, { passive: false });
   canvasEl.addEventListener('click', handleClick);
 
   // Return destroy / cleanup function
@@ -508,6 +573,9 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
       window.removeEventListener('resize', handleResize);
       canvasEl.removeEventListener('mousemove', handleMouseMove);
       canvasEl.removeEventListener('mouseleave', handleMouseLeave);
+      canvasEl.removeEventListener('mousedown', handleMouseDown);
+      canvasEl.removeEventListener('mouseup', handleMouseUp);
+      canvasEl.removeEventListener('wheel', handleWheel);
       canvasEl.removeEventListener('click', handleClick);
     }
   };

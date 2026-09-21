@@ -20,8 +20,6 @@ export function openSearchOverlay() {
     { title: 'Analytics Lab', category: 'Analytics', route: '#/analytics', icon: icons.barChart, desc: 'Power BI embedded reports and interactive telemetry' },
     { title: 'Live Network Topology', category: 'Operations', route: '#/network', icon: icons.network, desc: 'Interactive GNS3 FortiGate cluster map and links' },
     { title: 'Command Center', category: 'Operations', route: '#/command', icon: icons.monitor, desc: 'Full interface telemetry, VPN status & event timeline' },
-    { title: 'Global Radar', category: 'Intelligence', route: '#/radar', icon: icons.radar, desc: 'Curated cybersecurity and financial tech news' },
-    { title: 'Executive Reports', category: 'Reporting', route: '#/reports', icon: icons.fileText, desc: 'Periodic audits, compliance summaries and PDF exports' },
     { title: 'SiegeFW (Hub Gateway)', category: 'Device', route: '#/network', icon: icons.server, desc: 'IP: 192.168.245.1 • FortiOS 7.4.3 • CPU: 42%' },
     { title: 'AG1FW (Branch 1)', category: 'Device', route: '#/network', icon: icons.server, desc: 'IP: 192.168.245.2 • FortiOS 7.4.3 • CPU: 58%' },
     { title: 'AG2FW (Branch 2)', category: 'Device', route: '#/network', icon: icons.server, desc: 'IP: 192.168.245.3 • FortiOS 7.4.3 • CPU: 88% (High)' },

@@ -109,3 +109,48 @@ h6 { font-size: var(--font-size-base); }
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
+
+/* =========================================================
+   ACCESSIBILITY & COMFORT OVERRIDES
+   ========================================================= */
+
+/* High Contrast Mode */
+html[data-high-contrast="true"] {
+  /* Dark Mode High Contrast */
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #050505;
+  --color-bg-tertiary: #0a0a0a;
+  --color-surface: #111111;
+  --color-surface-hover: #1a1a1a;
+  
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #e2e8f0;
+  --color-text-muted: #cbd5e1;
+  
+  --color-border: rgba(255, 255, 255, 0.3);
+  --color-border-hover: rgba(255, 255, 255, 0.5);
+}
+
+html[data-theme="light"][data-high-contrast="true"] {
+  /* Light Mode High Contrast */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafc;
+  --color-bg-tertiary: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-surface-hover: #e2e8f0;
+  
+  --color-text-primary: #000000;
+  --color-text-secondary: #0f172a;
+  --color-text-muted: #1e293b;
+  
+  --color-border: rgba(0, 0, 0, 0.4);
+  --color-border-hover: rgba(0, 0, 0, 0.6);
+}
+
+/* Text Size Scaling */
+html[data-text-size="small"] {
+  font-size: 14px;
+}
+html[data-text-size="large"] {
+  font-size: 18px;
+}
