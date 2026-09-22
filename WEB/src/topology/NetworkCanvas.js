@@ -286,32 +286,34 @@ export function createNetworkCanvas(canvasEl, tooltipEl, { onDeviceClick, onLink
     });
 
     // 2. Draw Moving Flow Particles
-    particles.forEach(pt => {
-      const link = links.find(l => l.id === pt.linkId);
-      if (!link) return;
+    if (localStorage.getItem('showParticles') !== 'false') {
+      particles.forEach(pt => {
+        const link = links.find(l => l.id === pt.linkId);
+        if (!link) return;
 
-      const srcNode = nodes.find(n => n.id === link.source);
-      const tgtNode = nodes.find(n => n.id === link.target);
-      if (!srcNode || !tgtNode) return;
+        const srcNode = nodes.find(n => n.id === link.source);
+        const tgtNode = nodes.find(n => n.id === link.target);
+        if (!srcNode || !tgtNode) return;
 
-      const p1 = getNodePos(srcNode);
-      const p2 = getNodePos(tgtNode);
+        const p1 = getNodePos(srcNode);
+        const p2 = getNodePos(tgtNode);
 
-      pt.progress += pt.speed;
-      if (pt.progress > 1) pt.progress = 0;
+        pt.progress += pt.speed;
+        if (pt.progress > 1) pt.progress = 0;
 
-      const curX = p1.x + (p2.x - p1.x) * pt.progress;
-      const curY = p1.y + (p2.y - p1.y) * pt.progress;
+        const curX = p1.x + (p2.x - p1.x) * pt.progress;
+        const curY = p1.y + (p2.y - p1.y) * pt.progress;
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(curX, curY, 3, 0, Math.PI * 2);
-      ctx.fillStyle = pt.color;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = pt.color;
-      ctx.fill();
-      ctx.restore();
-    });
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(curX, curY, 3, 0, Math.PI * 2);
+        ctx.fillStyle = pt.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = pt.color;
+        ctx.fill();
+        ctx.restore();
+      });
+    }
 
     // 3. Draw Nodes
     nodes.forEach(node => {

@@ -9,6 +9,9 @@ export default defineConfig({
   },
   server: {
     port: 3333,
-    open: true
-  }
+    open: true,
+  },
+  optimizeDeps: {
+    exclude: ['@mediapipe/hands', '@mediapipe/camera_utils', '@mediapipe/drawing_utils'],
+  },
 });

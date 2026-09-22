@@ -67,7 +67,7 @@ export function renderSettings(container) {
               <div style="font-size: 12px; color: var(--color-text-muted);">Display real-time packet movement animations along network topology links.</div>
             </div>
             <label class="toggle">
-              <input type="checkbox" checked id="toggle-particles" />
+              <input type="checkbox" ${localStorage.getItem('showParticles') !== 'false' ? 'checked' : ''} id="toggle-particles" />
               <span class="toggle-slider"></span>
             </label>
           </div>
@@ -112,7 +112,49 @@ export function renderSettings(container) {
         </div>
       </div>
 
-      <!-- Section 3: Integration Bridge Preparation (SQL Server & Power BI) -->
+      <!-- Section 3: Keyboard Shortcuts -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Keyboard Shortcuts</div>
+            <div class="card-subtitle">Global shortcuts for fast navigation</div>
+          </div>
+          <span class="badge badge-primary">Navigation</span>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3);">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px;">
+            <span style="font-size: 13px; font-weight: 500;">Executive Cockpit</span>
+            <kbd style="background: var(--color-bg-elevated); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 11px; font-family: monospace; font-weight: bold;">Ctrl + H</kbd>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px;">
+            <span style="font-size: 13px; font-weight: 500;">Decision Center</span>
+            <kbd style="background: var(--color-bg-elevated); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 11px; font-family: monospace; font-weight: bold;">Ctrl + D</kbd>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px;">
+            <span style="font-size: 13px; font-weight: 500;">Analytics Lab</span>
+            <kbd style="background: var(--color-bg-elevated); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 11px; font-family: monospace; font-weight: bold;">Ctrl + B</kbd>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px;">
+            <span style="font-size: 13px; font-weight: 500;">Live Network</span>
+            <kbd style="background: var(--color-bg-elevated); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 11px; font-family: monospace; font-weight: bold;">Ctrl + L</kbd>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px;">
+            <span style="font-size: 13px; font-weight: 500;">Command Center</span>
+            <kbd style="background: var(--color-bg-elevated); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 11px; font-family: monospace; font-weight: bold;">Ctrl + C</kbd>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px;">
+            <span style="font-size: 13px; font-weight: 500;">Profile</span>
+            <kbd style="background: var(--color-bg-elevated); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 11px; font-family: monospace; font-weight: bold;">Ctrl + P</kbd>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px;">
+            <span style="font-size: 13px; font-weight: 500;">Settings</span>
+            <kbd style="background: var(--color-bg-elevated); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--color-border); font-size: 11px; font-family: monospace; font-weight: bold;">Ctrl + S</kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Integration Bridge Preparation (SQL Server & Power BI) -->
       <div class="card">
         <div class="card-header">
           <div>
@@ -125,7 +167,7 @@ export function renderSettings(container) {
         <div style="display: flex; flex-direction: column; gap: var(--space-4);">
           <div class="form-group">
             <label class="form-label" for="sql-conn-str">SQL Server Connection String (SSMS / Azure SQL)</label>
-            <input type="text" class="form-input" id="sql-conn-str" value="Server=tcp:sql-attijari-noc.database.windows.net,1433;Database=FortiGateSupervision;User ID=attijari_admin;" />
+            <input type="text" class="form-input" id="sql-conn-str" value="Server=localhost,1433;Database=SUPERVISION_RESEAU;User ID=user_talend;" />
             <div style="font-size: 11px; color: var(--color-text-muted);">Direct connection string used by your backend ingestion script</div>
           </div>
 
@@ -174,6 +216,63 @@ export function renderSettings(container) {
     localStorage.setItem('highContrast', e.target.checked);
     document.documentElement.setAttribute('data-high-contrast', e.target.checked);
   });
+
+  // Particles
+  const toggleParticles = container.querySelector('#toggle-particles');
+  if (toggleParticles) {
+    toggleParticles.addEventListener('change', (e) => {
+      localStorage.setItem('showParticles', e.target.checked);
+    });
+  }
+
+  // Test Connection Bridge
+  const btnTestDb = container.querySelector('#btn-test-db-connection');
+  if (btnTestDb) {
+    btnTestDb.addEventListener('click', async () => {
+      const originalText = btnTestDb.innerHTML;
+      btnTestDb.innerHTML = `<span style="width: 14px; height: 14px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; display: inline-block; animation: spin 1s linear infinite;"></span> <span>Testing...</span>`;
+      btnTestDb.disabled = true;
+      
+      try {
+        const response = await fetch('http://localhost:3000/api/test-db');
+        const data = await response.json();
+        
+        if (data.success) {
+          btnTestDb.innerHTML = `${icons.checkCircle} <span>Connection Success</span>`;
+          btnTestDb.classList.remove('btn-secondary');
+          btnTestDb.classList.add('btn-primary');
+        } else {
+          throw new Error(data.error || 'Connection failed');
+        }
+      } catch (err) {
+        btnTestDb.innerHTML = `<span>❌ Failed: ${err.message}</span>`;
+        btnTestDb.classList.remove('btn-secondary');
+        btnTestDb.style.backgroundColor = 'var(--color-danger)';
+        btnTestDb.style.borderColor = 'var(--color-danger)';
+      }
+      
+      setTimeout(() => {
+        btnTestDb.innerHTML = originalText;
+        btnTestDb.disabled = false;
+        btnTestDb.classList.add('btn-secondary');
+        btnTestDb.classList.remove('btn-primary');
+        btnTestDb.style.backgroundColor = '';
+        btnTestDb.style.borderColor = '';
+      }, 4000);
+    });
+  }
+
+  // Save changes
+  const btnSave = container.querySelector('#btn-save-settings');
+  if (btnSave) {
+    btnSave.addEventListener('click', () => {
+      const originalText = btnSave.innerHTML;
+      btnSave.innerHTML = `${icons.checkCircle} <span>Saved!</span>`;
+      setTimeout(() => {
+        btnSave.innerHTML = originalText;
+      }, 2000);
+    });
+  }
 
   // Text Size
   const btnDec = container.querySelector('#btn-text-decrease');

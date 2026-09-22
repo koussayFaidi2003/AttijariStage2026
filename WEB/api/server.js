@@ -504,6 +504,21 @@ app.get('/api/events', async (req, res) => {
   }
 });
 
+// ─────────────────────────────────────────────────────────
+// GET /api/test-db
+// Returns database connection status
+// ─────────────────────────────────────────────────────────
+app.get('/api/test-db', async (req, res) => {
+  try {
+    const db = await getPool();
+    await db.request().query('SELECT 1 as test');
+    res.json({ success: true, message: 'Connected to ' + process.env.DB_DATABASE });
+  } catch (err) {
+    console.error('❌ /api/test-db error:', err.message);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // ── Health check ──────────────────────────────────────────
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', time: new Date().toISOString() });

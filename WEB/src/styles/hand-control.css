@@ -1,0 +1,444 @@
+/* ═══════════════════════════════════════════════════
+   ATTIJARI NOC — HAND GESTURE CONTROL STYLES
+   Adapted from WebVerde (VitaOra)
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Toggle FAB Button ─── */
+.hand-control-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9998;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.hand-control-fab:hover {
+    transform: scale(1.1);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: 0 0 20px rgba(59,130,246,0.3);
+}
+
+.hand-control-fab.active {
+    background: linear-gradient(135deg, var(--color-primary), #60a5fa);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 0 25px rgba(59,130,246,0.5);
+    animation: fab-pulse 2s ease-in-out infinite;
+}
+
+.hand-control-fab .fab-tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.hand-control-fab:hover .fab-tooltip {
+    opacity: 1;
+}
+
+.hand-fab-spinner {
+    width: 20px; height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes fab-pulse {
+    0%, 100% { box-shadow: 0 0 15px rgba(59,130,246,0.3); }
+    50% { box-shadow: 0 0 30px rgba(59,130,246,0.6); }
+}
+
+/* ─── Floating Webcam Preview ─── */
+.hand-webcam-preview {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    z-index: 9997;
+    width: 260px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+}
+
+.hand-webcam-preview.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+}
+
+.hand-webcam-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.5);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hand-webcam-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.hand-webcam-header-left .rec-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.hand-webcam-actions { display: flex; gap: 4px; }
+
+.hand-webcam-btn {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--color-text-muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.hand-webcam-btn:hover {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+.hand-webcam-body {
+    position: relative;
+    aspect-ratio: 4/3;
+}
+
+.hand-webcam-body video {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transform: scaleX(-1);
+}
+
+.hand-webcam-body canvas {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    transform: scaleX(-1);
+}
+
+.hand-webcam-zones {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 2;
+    display: flex; flex-direction: column;
+}
+
+.hand-zone-up, .hand-zone-down {
+    flex: 1; display: flex;
+    align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s ease;
+}
+
+.hand-zone-up { border-bottom: 1px dashed rgba(59,130,246,0.2); }
+
+.hand-zone-up.active {
+    opacity: 1;
+    background: linear-gradient(to bottom, rgba(59,130,246,0.12), transparent);
+}
+
+.hand-zone-down.active {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(59,130,246,0.12), transparent);
+}
+
+.hand-zone-label {
+    font-size: 0.65rem; font-weight: 800;
+    color: var(--color-primary);
+    text-transform: uppercase; letter-spacing: 0.1em;
+}
+
+.hand-webcam-footer {
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.5);
+    border-top: 1px solid var(--color-border);
+    display: flex; align-items: center; justify-content: space-between;
+}
+
+.hand-gesture-label {
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--color-text-muted);
+    display: flex; align-items: center; gap: 6px;
+}
+
+.hand-gesture-label .gesture-icon { font-size: 1.1rem; }
+.hand-gesture-label .gesture-name { color: var(--color-primary); font-weight: 700; }
+
+/* Minimized */
+.hand-webcam-preview.minimized {
+    width: 56px; height: 56px;
+    border-radius: 50%; bottom: 90px; overflow: hidden;
+}
+
+.hand-webcam-preview.minimized .hand-webcam-header,
+.hand-webcam-preview.minimized .hand-webcam-footer,
+.hand-webcam-preview.minimized .hand-webcam-zones,
+.hand-webcam-preview.minimized canvas { display: none; }
+
+.hand-webcam-preview.minimized .hand-webcam-body {
+    aspect-ratio: 1; border-radius: 50%;
+}
+
+/* ─── Navigation HUD ─── */
+.hand-nav-hud {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 99999;
+    background: rgba(10, 12, 22, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    padding: 28px 36px;
+    min-width: 300px;
+    text-align: center;
+    opacity: 0; visibility: hidden;
+    transition: all 0.35s ease;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+}
+
+.hand-nav-hud.visible {
+    opacity: 1; visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.hand-nav-hud-icon { font-size: 2.8rem; margin-bottom: 12px; line-height: 1; }
+
+.hand-nav-hud-title {
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--color-text); margin-bottom: 4px;
+}
+
+.hand-nav-hud-page {
+    font-size: 0.8rem; color: var(--color-primary);
+    font-weight: 600; margin-bottom: 16px;
+}
+
+.hand-nav-progress {
+    width: 100%; height: 6px;
+    background: var(--color-surface-2, rgba(255,255,255,0.06));
+    border-radius: 3px; overflow: hidden; margin-bottom: 8px;
+}
+
+.hand-nav-progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--color-primary), #60a5fa, #38bdf8);
+    border-radius: 3px; transition: width 0.1s linear;
+}
+
+.hand-nav-hint { font-size: 0.65rem; color: var(--color-text-muted); }
+
+/* ─── Click Ripple ─── */
+.hand-click-ripple {
+    position: fixed; z-index: 99998;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(59,130,246,0.8);
+    animation: click-ripple 0.6s ease-out forwards;
+}
+
+@keyframes click-ripple {
+    0% { width: 20px; height: 20px; opacity: 1; }
+    100% { width: 80px; height: 80px; opacity: 0; }
+}
+
+/* ─── Virtual Cursor ─── */
+.hand-cursor {
+    position: fixed; z-index: 99999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    opacity: 0; transition: opacity 0.2s ease;
+}
+
+.hand-cursor.visible { opacity: 1; }
+
+.hand-cursor-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.9) 0%, rgba(59,130,246,0.4) 60%, transparent 100%);
+    border: 2px solid rgba(59,130,246,0.8);
+    box-shadow: 0 0 15px rgba(59,130,246,0.5);
+    position: relative;
+}
+
+.hand-cursor-dot::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px; height: 6px;
+    border-radius: 50%; background: white;
+}
+
+.hand-cursor.clicking .hand-cursor-dot {
+    width: 30px; height: 30px;
+    background: radial-gradient(circle, rgba(59,130,246,1) 0%, rgba(96,165,250,0.6) 60%, transparent 100%);
+    border-color: rgba(59,130,246,1);
+    box-shadow: 0 0 30px rgba(59,130,246,0.8);
+    transition: all 0.15s ease;
+}
+
+/* ─── Scroll Direction Indicator ─── */
+.hand-scroll-arrow {
+    position: fixed; left: 50%;
+    transform: translateX(-50%);
+    z-index: 99997; opacity: 0;
+    pointer-events: none; transition: opacity 0.3s ease;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+}
+
+.hand-scroll-arrow.visible { opacity: 1; }
+.hand-scroll-arrow.up { top: 80px; }
+.hand-scroll-arrow.down { bottom: 20px; }
+
+.hand-scroll-arrow span:first-child {
+    font-size: 1.5rem; color: var(--color-primary);
+    animation: bounce-arrow 0.8s ease-in-out infinite;
+}
+
+.hand-scroll-arrow.down span:first-child {
+    animation: bounce-arrow-down 0.8s ease-in-out infinite;
+}
+
+.hand-scroll-arrow span:last-child {
+    font-size: 0.6rem; font-weight: 800;
+    color: var(--color-primary);
+    text-transform: uppercase; letter-spacing: 0.1em;
+}
+
+@keyframes bounce-arrow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes bounce-arrow-down {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* ─── Gesture Guide ─── */
+.gesture-guide {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 10001;
+    background: rgba(10, 12, 22, 0.97);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 32px; max-width: 440px; width: 90%;
+    opacity: 0; visibility: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.gesture-guide.visible {
+    opacity: 1; visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.gesture-guide-title {
+    text-align: center;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--color-text); margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+.gesture-guide-subtitle {
+    text-align: center; font-size: 0.8rem;
+    color: var(--color-text-muted); margin-bottom: 24px;
+}
+
+.gesture-guide-list {
+    display: flex; flex-direction: column;
+    gap: 10px; margin-bottom: 24px;
+}
+
+.gesture-guide-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+}
+
+.gesture-guide-emoji {
+    font-size: 1.6rem; flex-shrink: 0;
+    width: 40px; text-align: center;
+}
+
+.gesture-guide-info h4 {
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--color-text); margin-bottom: 1px;
+}
+
+.gesture-guide-info p {
+    font-size: 0.72rem; color: var(--color-text-muted); line-height: 1.4;
+}
+
+.gesture-guide-close {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 12px;
+    background: linear-gradient(135deg, var(--color-primary), #60a5fa);
+    color: white; border: none; border-radius: 12px;
+    font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.3s ease;
+}
+
+.gesture-guide-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(59,130,246,0.4);
+}
