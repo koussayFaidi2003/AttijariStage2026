@@ -18,7 +18,7 @@ import { getGreeting, formatDate } from '../utils/formatters.js';
 import { icons } from '../utils/icons.js';
 import { navigate } from '../router.js';
 
-const API_BASE = 'http://localhost:3000';
+const API_BASE = 'http://localhost:5000';
 
 export function renderExecutiveCockpit(container) {
   const state = getState();

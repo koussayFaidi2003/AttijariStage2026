@@ -525,7 +525,7 @@ app.get('/health', (req, res) => {
 });
 
 // ── Start Server ──────────────────────────────────────────
-const PORT = process.env.API_PORT || 3000;
+const PORT = process.env.API_PORT || 5000;
 app.listen(PORT, () => {
   console.log(`🚀 Supervision API running on http://localhost:${PORT}`);
   console.log(`   DB_SERVER:   ${process.env.DB_SERVER}`);

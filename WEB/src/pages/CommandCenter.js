@@ -9,7 +9,7 @@ import { createTimeline } from '../components/Timeline.js';
 import { getStatusBadgeHTML } from '../components/StatusBadge.js';
 import { openSlidePanel } from '../components/SlidePanel.js';
 
-const API_BASE = 'http://localhost:3000';
+const API_BASE = 'http://localhost:5000';
 
 // Severity → CSS color mapping
 function severityColor(sev) {

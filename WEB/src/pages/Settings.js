@@ -234,7 +234,7 @@ export function renderSettings(container) {
       btnTestDb.disabled = true;
       
       try {
-        const response = await fetch('http://localhost:3000/api/test-db');
+        const response = await fetch('http://localhost:5000/api/test-db');
         const data = await response.json();
         
         if (data.success) {

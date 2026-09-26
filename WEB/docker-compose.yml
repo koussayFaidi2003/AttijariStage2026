@@ -1,0 +1,35 @@
+﻿version: '3.9'
+
+services:
+
+  # ── Backend API ─────────────────────────────────────────────
+  backend:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: supervision_backend
+    ports:
+      - "5000:5000"
+    environment:
+      API_PORT: 5000
+      DB_SERVER: host.docker.internal   # SQL Server running on Windows host
+      DB_PORT: 1433
+      DB_DATABASE: SUPERVISION_RESEAU
+      DB_WINDOWS_AUTH: "false"
+      DB_USER: user_talend
+      DB_PASSWORD: user_talend
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # Linux Docker compat
+
+  # ── Frontend ────────────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: supervision_frontend
+    ports:
+      - "3333:3333"
+    depends_on:
+      - backend
+    restart: unless-stopped
